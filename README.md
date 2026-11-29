@@ -11,7 +11,11 @@ Static showroom-style website. No framework needed; deploys as-is to Vercel / Ne
 - Styles: `assets/css/style.css`
 
 ## To confirm with the client
-- Phone / WhatsApp / email / full address
+- Email and full address (phone +91 9118115786 is already added)
 - Technical data sheets (mixing ratio, pot life, open time, bond strength, coverage) and ISO certificate copy
 - Whether G307 is also approved for exterior / wet-area use (currently only claims what is printed on the pack)
 - Dealer/stockist list, social media links, real site photos
+
+## Also included
+Hero slider (4 auto slides), Privacy Policy, Terms & Conditions (drafts — get them reviewed by the client), 404 page, sitemap.xml, robots.txt, footer credit "Designed & developed by OrbitCore".
+Set the real domain in `SITE_URL` in `tools/build.mjs` when it is connected.

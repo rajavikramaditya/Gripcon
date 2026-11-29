@@ -27,7 +27,35 @@
     if (C.whatsapp) wa.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent('Hello, I would like to know more about GRIPCON tile adhesive.');
     else { wa.href = 'contact.html'; wa.removeAttribute('target'); }
   }
+  var cf = $('#callfab'); if (cf && C.phone) { cf.href = 'tel:' + C.phone.replace(/[^+\d]/g, ''); cf.style.display = ''; }
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* hero slider */
+  var hs = $('#hs');
+  if (hs) {
+    var slides = $$('.hs-slide', hs), dots = $('.hs-dots', hs), cur = 0, timer = null;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides.forEach(function (s, i) {
+      var d = document.createElement('button'); d.setAttribute('role', 'tab'); d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.addEventListener('click', function () { go(i); play(); }); dots.appendChild(d);
+    });
+    var dotEls = $$('button', dots);
+    function go(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); s.setAttribute('aria-hidden', i !== cur); s.tabIndex = i === cur ? 0 : -1; });
+      dotEls.forEach(function (d, i) { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', i === cur); });
+    }
+    function play() { stop(); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 6000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    $('.hs-arrow.prev', hs).addEventListener('click', function () { go(cur - 1); play(); });
+    $('.hs-arrow.next', hs).addEventListener('click', function () { go(cur + 1); play(); });
+    hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', play);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+    var x0 = null;
+    hs.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hs.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+    go(0); play();
+  }
 
   /* reveal on scroll */
   var items = $$('.rv:not(.in)');

@@ -3,6 +3,10 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+import { readFileSync as rf } from 'node:fs';
+const CFG = (() => { const w = {}; new Function('window', rf(join(ROOT, 'assets/js/config.js'), 'utf8'))(w); return w.GRIPCON; })();
+const SITE_URL = 'https://gripcon.vercel.app'; // change when the final domain is connected
+const LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'GRIPCON', alternateName: 'GRIPCON by The Homez', url: SITE_URL, logo: SITE_URL + '/assets/img/logo-full.png', slogan: 'Building Trust Creating Homes', telephone: CFG.phone, address: { '@type': 'PostalAddress', addressLocality: 'Orai', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' } }) + '</script>';
 
 const ic = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra} aria-hidden="true">${d}</svg>`;
 const I = {
@@ -89,12 +93,15 @@ const head = (title, desc, page) => `<!doctype html>
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/banner-duo.jpg">
+<meta property="og:image" content="${SITE_URL}/assets/img/banner-duo.jpg">
+<meta property="og:url" content="${SITE_URL}/${page === 'index' ? '' : page + '.html'}">
+<link rel="canonical" href="${SITE_URL}/${page === 'index' ? '' : page + '.html'}">
 <link rel="icon" href="assets/img/icon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+${page === 'index' ? LD : ''}
 </head>
 <body data-page="${page}">`;
 
@@ -120,9 +127,11 @@ const footer = () => `
       <li data-hide-empty="email"><a data-email href="#"></a></li>
     </ul></div>
   </div>
-  <div class="fbot"><span>© <span id="yr">2026</span> GRIPCON · A brand by The Homez, Orai. All rights reserved.</span><span>ISO 9001:2015 certified company · Specifications as per product pack &amp; technical data sheet.</span></div>
+  <div class="fbot"><span>© <span id="yr">2026</span> GRIPCON · A brand by The Homez, Orai. All rights reserved.</span><span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a></span></div>
+  <p class="fnote">ISO 9001:2015 certified company · Specifications as per product pack &amp; technical data sheet.</p>
+  <p class="credit">Designed &amp; developed by <b>OrbitCore</b></p>
 </div></footer>
-<div class="fab"><a class="up" id="up" href="#" aria-label="Back to top">${I.up}</a><a href="contact.html" id="wa" aria-label="WhatsApp enquiry" target="_blank" rel="noopener">${I.whatsapp}</a></div>
+<div class="fab"><a class="up" id="up" href="#" aria-label="Back to top">${I.up}</a><a class="call" id="callfab" href="contact.html" aria-label="Call us" style="display:none">${I.phone}</a><a href="contact.html" id="wa" aria-label="WhatsApp enquiry" target="_blank" rel="noopener">${I.whatsapp}</a></div>
 ${cfg}<script src="assets/js/main.js"></script>
 </body></html>`;
 
@@ -149,13 +158,35 @@ const page = (file, title, desc, active, body) => writeFileSync(join(ROOT, file)
 
 /* ---------- HOME ---------- */
 page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive by The Homez, Orai. 303 for interior wall tiles and G307 (Type 2 · C2T) for floor and wall tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
-<section class="hero"><div class="wrap"><div class="hero-copy">
-  <span class="eyebrow rv in">Premium Tiles Adhesive · by The Homez</span>
-  <h1 class="rv in d1">Strong Bonds.<span class="lime">Lasting Homes.</span></h1>
-  <p class="hindi rv in d2">हर ब्लॉक को दे मज़बूत जोड़</p>
-  <p class="lead rv in d2">GRIPCON is a premium tile adhesive range engineered for a secure, even bond — from bathroom walls to living-room floors.</p>
-  <div class="hero-cta rv in d3"><a class="btn btn-primary" href="products.html">Explore Products ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
-</div></div><div class="scroll-cue" aria-hidden="true"></div></section>
+<section class="hs" id="hs" aria-roledescription="carousel" aria-label="GRIPCON highlights">
+  <div class="hs-track">
+    <div class="hs-slide s1 active"><div class="wrap"><div class="hero-copy">
+      <span class="eyebrow">Premium Tiles Adhesive · by The Homez</span>
+      <h1>Strong Bonds.<span class="lime">Lasting Homes.</span></h1>
+      <p class="hindi">हर ब्लॉक को दे मज़बूत जोड़</p>
+      <p class="lead">GRIPCON is a premium tile adhesive range engineered for a secure, even bond — from bathroom walls to living-room floors.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Products ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
+    </div></div></div>
+    <a class="hs-slide s-img" href="products.html" style="--bg:url(../img/banner-duo.jpg)" aria-label="Explore GRIPCON products">
+      <img src="assets/img/banner-duo.jpg" alt="GRIPCON 303 and G307 premium tiles adhesive — हर ब्लॉक को दे मज़बूत जोड़" width="1600" height="900">
+      <div class="hs-cap"><h2>Two grades. Every tiling job.</h2><span class="btn btn-primary">Explore Products ${I.arrow}</span></div></a>
+    <a class="hs-slide s-img" href="applications.html" style="--bg:url(../img/banner-wide.jpg)" aria-label="How to apply GRIPCON">
+      <img src="assets/img/banner-wide.jpg" alt="The right adhesive for tile and stone installation — GRIPCON" width="1600" height="800">
+      <div class="hs-cap"><h2>The right adhesive for tile &amp; stone installation.</h2><span class="btn btn-primary">How to apply ${I.arrow}</span></div></a>
+    <div class="hs-slide s4"><div class="wrap s4-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">New · Type 2 · C2T</span>
+        <h2 class="h1like">GRIPCON <span class="lime">G307</span></h2>
+        <p class="hindi">फ़्लोर और वॉल, दोनों के लिए</p>
+        <p class="lead">Floor and wall tile adhesive with good coverage and frost resistance — the all-rounder for homes and commercial interiors.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="product-g307.html">View G307 ${I.arrow}</a><a class="btn btn-ghost" href="calculator.html">Coverage Calculator</a></div>
+      </div>
+      <div class="s4-bag"><img src="assets/img/g307.png" alt="GRIPCON G307 floor and wall tile adhesive, 20 kg bag"></div>
+    </div></div>
+  </div>
+  <button class="hs-arrow prev" aria-label="Previous slide">${I.arrow}</button><button class="hs-arrow next" aria-label="Next slide">${I.arrow}</button>
+  <div class="hs-dots" role="tablist" aria-label="Choose slide"></div>
+</section>
 
 <div class="trust"><div class="wrap">
   <div class="trust-i">${I.shield}<div>ISO 9001:2015<small>Quality certified company</small></div></div>
@@ -374,5 +405,67 @@ page('contact.html', 'Contact & Dealer Enquiry — GRIPCON', 'Contact The Homez,
     <div class="form-ok" id="formOk"></div>
   </form>
 </div></div></section>`);
+
+
+/* ---------- LEGAL ---------- */
+const LEGAL_DATE = 'November 2026';
+const legal = (file, title, desc, h1, body) => page(file, title + ' — GRIPCON', desc, '', `
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / ${h1}</div><h1>${h1}</h1><p class="lead">Last updated: ${LEGAL_DATE}</p></div></section>
+<section class="section paper"><div class="wrap"><article class="legal">${body}</article></div></section>`);
+
+legal('privacy-policy.html', 'Privacy Policy', 'How GRIPCON by The Homez collects, uses and protects information submitted through this website.', 'Privacy Policy', `
+<p>This Privacy Policy explains how <b>The Homez</b> (“we”, “us”), the company behind the <b>GRIPCON</b> brand, handles information when you use this website. By using the site you agree to this policy.</p>
+<h2>1. Information we collect</h2>
+<ul><li><b>Enquiry details</b> you choose to send us through the contact form, WhatsApp, phone or email — such as your name, phone number, city, the product you are interested in and your message.</li>
+<li><b>Basic technical data</b> that web servers record automatically, such as IP address, browser type and pages visited, used for security and to keep the site running.</li></ul>
+<p>We do not ask for payment information, passwords or sensitive personal data on this website.</p>
+<h2>2. How we use it</h2>
+<ul><li>To reply to your enquiry, share product information, quotations and nearest-dealer details.</li><li>To arrange delivery, technical support or follow-up on your project.</li><li>To maintain, secure and improve the website.</li></ul>
+<h2>3. Contact form and WhatsApp</h2>
+<p>When you submit the enquiry form, your message is prepared in WhatsApp (or your email app) for you to send to us. The details travel through that service and are subject to its own privacy terms.</p>
+<h2>4. Cookies and third-party services</h2>
+<p>This website does not use advertising or tracking cookies. Fonts are loaded from Google Fonts, and the site is hosted on Vercel; these providers may receive standard technical data (such as your IP address) when you load a page.</p>
+<h2>5. Sharing</h2>
+<p>We do not sell your personal information. We may share it only with our authorised dealers, transporters or service partners where needed to fulfil your request, or where required by law.</p>
+<h2>6. Retention and security</h2>
+<p>We keep enquiry details only as long as needed for the purposes above and take reasonable steps to protect them. No method of transmission over the internet is completely secure.</p>
+<h2>7. Your choices</h2>
+<p>You can ask us to access, correct or delete the details you have shared, or to stop contacting you, by reaching us using the details below.</p>
+<h2>8. Children</h2>
+<p>This website is intended for adults and is not directed at children.</p>
+<h2>9. Changes</h2>
+<p>We may update this policy from time to time. The latest version will always be on this page.</p>
+<h2>10. Contact</h2>
+<p>The Homez, ${CFG.address.replace('The Homez, ', '')}<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
+
+legal('terms-and-conditions.html', 'Terms & Conditions', 'Terms of use for the GRIPCON website and the information provided about GRIPCON tile adhesives.', 'Terms &amp; Conditions', `
+<p>Welcome to the GRIPCON website, operated by <b>The Homez</b>, Orai. By using this website you agree to the following terms.</p>
+<h2>1. Use of the website</h2>
+<p>The website is provided for general information about GRIPCON tile adhesives. You agree to use it lawfully and not to misuse, copy or attempt to disrupt it.</p>
+<h2>2. Product information</h2>
+<p>Descriptions, classifications, coverage estimates and application guidance are indicative. Always follow the instructions printed on the pack and the latest technical data sheet. Actual performance depends on tile type, substrate, workmanship, site and weather conditions. We may update product details without prior notice.</p>
+<h2>3. Coverage calculator</h2>
+<p>The calculator gives an approximate estimate only. Final quantities should be confirmed by your applicator or with us before ordering.</p>
+<h2>4. Enquiries, prices and orders</h2>
+<p>An enquiry is not a contract. Prices, availability and delivery terms are confirmed in writing (including by WhatsApp or invoice) at the time of order and may change without notice.</p>
+<h2>5. Warranties and liability</h2>
+<p>Information on this website is provided “as is”. To the extent permitted by law, The Homez is not liable for any loss arising from reliance on the website content or from use of products contrary to the pack and data-sheet instructions. Nothing here limits any right you have under applicable consumer law.</p>
+<h2>6. Intellectual property</h2>
+<p>GRIPCON, the GRIPCON logo, product names, packaging designs and website content belong to The Homez or its licensors. You may not reproduce or use them for commercial purposes without written permission.</p>
+<h2>7. Third-party links</h2>
+<p>Any third-party links or services (for example WhatsApp) are outside our control and governed by their own terms.</p>
+<h2>8. Governing law</h2>
+<p>These terms are governed by the laws of India. Courts at Orai, Uttar Pradesh shall have jurisdiction, subject to applicable law.</p>
+<h2>9. Changes to these terms</h2>
+<p>We may revise these terms at any time by updating this page.</p>
+<h2>10. Contact</h2>
+<p>The Homez, ${CFG.address.replace('The Homez, ', '')}<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
+
+/* ---------- 404, robots, sitemap ---------- */
+page('404.html', 'Page not found — GRIPCON', 'The page you are looking for could not be found.', '', `
+<section class="phero" style="min-height:80vh;display:grid;align-items:center"><div class="wrap"><span class="eyebrow">Error 404</span><h1 style="margin-top:14px">This page <span class="lime">isn’t bonded.</span></h1><p class="lead">The page you are looking for has moved or doesn’t exist.</p><p style="margin-top:26px"><a class="btn btn-primary" href="index.html">Back to Home ${I.arrow}</a></p></div></section>`);
+const pages = ['', 'products.html', 'product-303.html', 'product-g307.html', 'applications.html', 'calculator.html', 'about.html', 'faq.html', 'contact.html', 'privacy-policy.html', 'terms-and-conditions.html'];
+writeFileSync(join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + pages.map(p => '  <url><loc>' + SITE_URL + '/' + p + '</loc></url>').join('\n') + '\n</urlset>\n');
+writeFileSync(join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + SITE_URL + '/sitemap.xml\n');
 
 console.log('built');
