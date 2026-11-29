@@ -45,7 +45,7 @@
       slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); s.setAttribute('aria-hidden', i !== cur); s.tabIndex = i === cur ? 0 : -1; });
       dotEls.forEach(function (d, i) { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', i === cur); });
     }
-    function play() { stop(); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 6000); }
+    function play() { stop(); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 4000); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
     $('.hs-arrow.prev', hs).addEventListener('click', function () { go(cur - 1); play(); });
     $('.hs-arrow.next', hs).addEventListener('click', function () { go(cur + 1); play(); });
