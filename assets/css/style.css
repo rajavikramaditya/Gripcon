@@ -505,3 +505,11 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 @media(max-width:860px){.hs-slide.s-build .art{margin:0;align-self:auto}.hs-slide.s-build .art svg{width:100%;max-height:240px}}
 .s-thin .art svg{width:108%;max-height:min(70svh,580px)}
 @media(max-width:860px){.s-thin .art svg{width:100%;max-height:240px}}
+
+/* honour reduced-motion for the creative hero artwork */
+@media(prefers-reduced-motion:reduce){
+  .hs-slide *,.hs-slide::before,.hs-slide *::before,.hs-slide *::after{animation:none!important}
+  .wall i,.s-thin .holes{opacity:1!important;transform:none!important}
+  .s-lay .wall i{opacity:1}
+  .hs-dots button.on::after{animation:none;transform:none}
+}
