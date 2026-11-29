@@ -513,3 +513,30 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
   .s-lay .wall i{opacity:1}
   .hs-dots button.on::after{animation:none;transform:none}
 }
+
+/* ===== tile-laying slide: plastered wall backdrop ===== */
+.hs-slide.s-lay{
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .35 0 0 0 0 .33 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 30%,rgba(255,255,255,.55),transparent 45%),
+    radial-gradient(ellipse at 70% 70%,rgba(120,125,115,.28),transparent 50%),
+    linear-gradient(180deg,#d9dcd5 0%,#c3c7bf 100%);
+}
+.s-lay::after{content:"";position:absolute;left:0;right:0;bottom:0;height:11%;z-index:0;
+  background:repeating-linear-gradient(90deg,#2a2f2c 0 90px,#3a403c 90px 180px);
+  border-top:8px solid #8e938b;box-shadow:0 -10px 24px rgba(0,0,0,.18)}
+.s-lay .wrap{position:relative;z-index:1}
+.s-lay .hero-copy{color:var(--ink)}
+.s-lay .eyebrow{color:#2f4a00}.s-lay .eyebrow::before{background:#2f4a00}
+.s-lay h2{color:var(--ink);text-shadow:none}
+.s-lay h2 .lime{color:var(--ink);background:linear-gradient(transparent 58%,var(--lime) 58%);padding:0 6px;margin-left:-6px}
+.s-lay .hindi{color:#0f5a3c}
+.s-lay .lead{color:#33443b}
+.s-lay .btn-ghost{border-color:rgba(2,20,13,.45);color:var(--ink)}
+.s-lay .btn-ghost:hover{border-color:#0f5a3c;color:#0f5a3c}
+.lay-art .wall{isolation:isolate}
+.lay-art .wall::before{content:"";position:absolute;inset:-6px;border-radius:10px;z-index:-1;
+  background:repeating-linear-gradient(180deg,#eceee8 0 6px,#a4a99f 6px 10px);box-shadow:0 0 0 3px rgba(0,0,0,.08),0 18px 30px -12px rgba(0,0,0,.4)}
+.lay-bag{filter:drop-shadow(0 24px 22px rgba(0,0,0,.45))}
+.hs:has(.s-lay.active) .hs-arrow{border-color:rgba(2,20,13,.35);background:rgba(255,255,255,.6);color:var(--ink)}
+@media(max-width:860px){.s-lay::after{height:6%}}
