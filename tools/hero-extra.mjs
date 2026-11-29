@@ -98,7 +98,7 @@ export function extra(I) {
         <span class="eyebrow">The GRIPCON range</span>
         <h2 class="h1like">Two grades.<br><span class="lime">One promise.</span></h2>
         <p class="hindi">भरोसे का जोड़, हर घर के लिए</p>
-        <p class="lead"><b>303</b> for interior wall tiles. <b>G307</b> for floor and wall tiles. Both in 20 kg packs, from an ISO 9001:2015 certified company.</p>
+        <p class="lead"><b>303</b> for interior wall &amp; floor tiles. <b>G307</b> for interior + exterior wall &amp; floor tiles. Both in 20 kg packs, from an ISO 9001:2015 certified company.</p>
         <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Range ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
       </div>
       <div class="art podium">

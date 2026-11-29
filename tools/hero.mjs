@@ -69,7 +69,7 @@ export function heroSlides(I) {
         <span class="eyebrow">Every tile. Every time.</span>
         <h2 class="h1like">Tile by tile,<br><span class="lime">a perfect grip.</span></h2>
         <p class="hindi">हर टाइल को दे पक्का ग्रिप</p>
-        <p class="lead">GRIPCON G307 — Type 2 · C2T adhesive for floor and wall tiles, built for an even bed and a lasting bond.</p>
+        <p class="lead">GRIPCON G307 — Type 2 · C2T adhesive for interior and exterior wall and floor tiles, built for an even bed and a lasting bond.</p>
         <div class="hero-cta"><a class="btn btn-primary" href="product-g307.html">View G307 ${I.arrow}</a><a class="btn btn-ghost" href="calculator.html">Coverage Calculator</a></div>
       </div>
       <div class="art lay-art">

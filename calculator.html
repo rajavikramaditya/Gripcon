@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tile Adhesive Coverage Calculator — GRIPCON</title>
-<meta name="description" content="Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on area, tile size and trowel notch.">
+<meta name="description" content="Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on your area — one bag covers about 33 sq ft.">
 <meta name="theme-color" content="#02140d">
 <meta property="og:title" content="Tile Adhesive Coverage Calculator — GRIPCON">
-<meta property="og:description" content="Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on area, tile size and trowel notch.">
+<meta property="og:description" content="Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on your area — one bag covers about 33 sq ft.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gripcon.vercel.app/assets/img/banner-duo.jpg">
 <meta property="og:url" content="https://gripcon.vercel.app/calculator.html">
@@ -35,21 +35,15 @@
       <div class="field"><label for="area">Area to tile</label><input id="area" type="number" min="1" step="any" value="500"></div>
       <div class="field"><label for="unit">Unit</label><select id="unit"><option value="sqft">Square feet</option><option value="sqm">Square metres</option></select></div>
     </div>
-    <div class="field"><label for="tile">Tile size</label><select id="tile">
-      <option value="6">Small — up to 300 × 300 mm (6 mm notch)</option>
-      <option value="8" selected>Medium — 300 × 600 / 600 × 600 mm (8 mm notch)</option>
-      <option value="10">Large — 600 × 1200 / 800 × 800 mm (10 mm notch)</option>
-      <option value="12">Extra large — 800 × 1600 mm and above (12 mm notch)</option>
-    </select></div>
     <div class="row2">
-      <div class="field"><label for="waste">Wastage allowance (%)</label><input id="waste" type="number" min="0" max="30" value="8"></div>
-      <div class="field"><label for="prod">Product</label><select id="prod"><option value="303">GRIPCON 303 (interior wall)</option><option value="g307">GRIPCON G307 (floor &amp; wall)</option></select></div>
+      <div class="field"><label for="waste">Extra for wastage (%) — optional</label><input id="waste" type="number" min="0" max="30" value="0"></div>
+      <div class="field"><label for="prod">Product</label><select id="prod"><option value="303">GRIPCON 303 (interior)</option><option value="g307">GRIPCON G307 (interior + exterior)</option></select></div>
     </div>
-    <p class="note">This is an indicative estimate. Actual consumption depends on tile back, surface flatness, trowel and applicator. Confirm with the technical data sheet.</p>
+    <p class="note">One 20 kg bag covers about 33 sq ft. Actual coverage can vary with the surface, tile and applicator.</p>
   </form>
   <div class="out"><span class="eyebrow">You will need approx.</span>
     <div class="big"><span id="bags">0</span><small>× 20 kg bags</small></div>
-    <dl><div><dt>Total quantity</dt><dd id="kg">—</dd></div><div><dt>Area</dt><dd id="sqm">—</dd></div><div><dt>Assumed use</dt><dd id="rate">—</dd></div></dl>
+    <dl><div><dt>Total quantity</dt><dd id="kg">—</dd></div><div><dt>Area</dt><dd id="sqm">—</dd></div><div><dt>Coverage used</dt><dd id="rate">—</dd></div></dl>
     <a class="btn btn-primary" id="calcCta" href="contact.html" style="justify-self:start">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"  aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </div>
 </div></div></section>

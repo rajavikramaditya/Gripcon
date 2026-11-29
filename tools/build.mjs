@@ -48,32 +48,32 @@ const NAV = [
 const PRODUCTS = {
   '303': {
     slug: 'product-303.html', img: 'assets/img/g303.png', dark: false,
-    code: '303', name: 'Tile Adhesive', sub: 'For interior wall tiles',
-    type: 'Type 1', pitch: 'The everyday interior wall-tile adhesive — a strong, easy-to-apply bond for bathrooms, kitchens and living-room walls.',
-    chips: ['Type 1', 'Interior wall tiles', '20 kg pack'],
+    code: '303', name: 'Tile Adhesive', sub: 'For interior wall / floor tiles',
+    type: 'Type 1', pitch: 'The everyday interior wall and floor tile adhesive — a strong, easy-to-apply bond for bathrooms, kitchens and living rooms.',
+    chips: ['Type 1', 'Interior wall / floor', '20 kg pack'],
     packFeat: [['link', 'Strong Bond'], ['shield', 'High Adhesion'], ['wall', 'For Interior Wall Tiles'], ['trowel', 'Easy Application'], ['clock', 'Long Durability']],
     packIcons: ['Easy to use', 'Water resistant', 'Interior use only', 'Eco friendly'],
-    uses: ['Ceramic and glazed wall tiles on interior walls', 'Bathroom, kitchen and living-room wall cladding', 'Dry interior areas on sound, clean cement plaster or concrete', 'Residential apartments, villas and independent houses'],
-    notFor: ['Exterior or façade fixing', 'Floors and heavy-traffic areas (choose G307)', 'Continuously immersed areas such as swimming pools'],
-    spec: [['Product', 'GRIPCON 303 — Tile Adhesive'], ['Classification', 'Type 1 (as printed on pack)'], ['Intended use', 'Interior wall tiles'], ['Net weight', '20 kg (when packed)'], ['Pack highlights', 'Easy to use · Water resistant · Interior use only · Eco friendly']],
+    uses: ['Ceramic and glazed tiles on interior walls and floors', 'Bathroom, kitchen and living-room walls and floors', 'Interior areas on sound, clean cement plaster or concrete', 'Residential apartments, villas and independent houses'],
+    notFor: ['Exterior walls or floors (choose G307)', 'Façade fixing', 'Continuously immersed areas such as swimming pools'],
+    spec: [['Product', 'GRIPCON 303 — Tile Adhesive'], ['Classification', 'Type 1 (as printed on pack)'], ['Intended use', 'Interior wall / floor tiles'], ['Coverage', '≈ 33 sq ft per 20 kg bag'], ['Net weight', '20 kg (when packed)'], ['Pack highlights', 'Easy to use · Water resistant · Interior use only · Eco friendly']],
   },
   g307: {
     slug: 'product-g307.html', img: 'assets/img/g307.png', dark: true,
-    code: 'G307', name: 'Floor & Wall Tile Adhesive', sub: 'For floor and wall tiles',
-    type: 'Type 2 · C2T', pitch: 'The all-rounder — an upgraded Type 2 (C2T) adhesive for both floor and wall tiles, with good coverage and frost resistance.',
-    chips: ['Type 2 · C2T', 'Floor & wall', 'Frost resistant', '20 kg pack'],
+    code: 'G307', name: 'Floor & Wall Tile Adhesive', sub: 'For interior + exterior wall / floor tiles',
+    type: 'Type 2 · C2T', pitch: 'The all-rounder — an upgraded Type 2 (C2T) adhesive for wall and floor tiles, indoors and outdoors, with good coverage and frost resistance.',
+    chips: ['Type 2 · C2T', 'Interior + exterior', 'Frost resistant', '20 kg pack'],
     packFeat: [['link', 'Strong Bond'], ['shield', 'High Adhesion'], ['snow', 'Frost Resistant'], ['trowel', 'Easy Application'], ['clock', 'Long Durability']],
     packIcons: ['Easy to use', 'Water resistant', 'Good coverage', 'Eco friendly'],
-    uses: ['Floor and wall tiles — ceramic, porcelain and vitrified', 'Living areas, bedrooms, kitchens and bathrooms', 'Commercial interiors such as showrooms, shops and offices', 'Projects where a higher-grade (C2T) adhesive is specified'],
+    uses: ['Interior and exterior wall and floor tiles — ceramic, porcelain and vitrified', 'Living areas, bedrooms, kitchens, bathrooms, balconies and outdoor areas', 'Commercial interiors such as showrooms, shops and offices', 'Projects where a higher-grade (C2T) adhesive is specified'],
     notFor: ['Substrates that are loose, dusty, oily or structurally unsound', 'Constant water immersion (use a dedicated pool system)', 'Movement joints — never tile across them'],
-    spec: [['Product', 'GRIPCON G307 — Floor and Wall Tile Adhesive'], ['Classification', 'Type 2 · C2T (as printed on pack)'], ['Intended use', 'Floor and wall tiles'], ['Net weight', '20 kg (when packed)'], ['Pack highlights', 'Easy to use · Water resistant · Good coverage · Eco friendly · Frost resistant']],
+    spec: [['Product', 'GRIPCON G307 — Floor and Wall Tile Adhesive'], ['Classification', 'Type 2 · C2T (as printed on pack)'], ['Intended use', 'Interior + exterior wall / floor tiles'], ['Coverage', '≈ 33 sq ft per 20 kg bag'], ['Net weight', '20 kg (when packed)'], ['Pack highlights', 'Easy to use · Water resistant · Good coverage · Eco friendly · Frost resistant']],
   },
 };
 
 const FAQ = [
   ['What is tile adhesive and how is it different from sand–cement mortar?', 'Tile adhesive is a factory-blended, cement-based powder with polymers and fine fillers. You only add clean water. It is spread as a thin, uniform bed with a notched trowel, whereas traditional sand–cement mortar is mixed on site and laid thick. Because the blend is controlled, adhesive gives a more consistent bond, less hollow sound and less wastage.'],
-  ['Which GRIPCON product should I choose?', 'Use GRIPCON 303 (Type 1) for interior wall tiles. Use GRIPCON G307 (Type 2 · C2T) when you are fixing floor tiles or both floor and wall tiles, or whenever you want the higher-grade option. If you are unsure, try our product selector on the home page or ask your dealer.'],
-  ['How much adhesive do I need?', 'Coverage depends on the tile size, the trowel notch size and how flat the surface is. Use our coverage calculator for a quick estimate — it assumes typical thin-bed coverage and adds a wastage allowance. Always confirm with the technical data sheet and your applicator.'],
+  ['Which GRIPCON product should I choose?', 'Use GRIPCON 303 (Type 1) for interior wall and floor tiles. Use GRIPCON G307 (Type 2 · C2T) when the work includes exterior walls or floors as well as interiors, or whenever you want the higher-grade option. If you are unsure, try our product selector on the home page or ask your dealer.'],
+  ['How much adhesive do I need?', 'One 20 kg bag of GRIPCON covers about 33 sq ft. Divide your tiling area by 33 to get the number of bags, or use our coverage calculator. Actual coverage can vary with the surface, tile and applicator, so keep a small allowance for wastage.'],
   ['Can I fix tiles over old tiles?', 'Yes, in many cases, provided the old tiles are firmly bonded, clean, degreased and roughened/primed as recommended. Remove any loose or hollow-sounding tiles first. For critical areas speak to us before starting.'],
   ['How do I mix and apply it?', 'Add the powder to clean water in the recommended ratio on the pack, mix to a lump-free paste, let it rest briefly and re-mix. Spread with the straight edge of a trowel, comb with the notched edge, and press each tile firmly with a slight twisting motion. Fix only as much area as you can tile before a skin forms.'],
   ['When can I grout and walk on the tiles?', 'Wait until the adhesive has cured as stated on the pack or data sheet before grouting and light foot traffic. Allow longer in cold or humid conditions and for heavy loads.'],
@@ -158,7 +158,7 @@ const prodCard = (k) => {
 const page = (file, title, desc, active, body) => writeFileSync(join(ROOT, file), head(title, desc, file.replace('.html', '')) + header(active) + body + footer());
 
 /* ---------- HOME ---------- */
-page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive. 303 for interior wall tiles and G307 (Type 2 · C2T) for floor and wall tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
+page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive. 303 (Type 1) for interior wall and floor tiles and G307 (Type 2 · C2T) for interior and exterior wall and floor tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
 <section class="hs" id="hs" aria-roledescription="carousel" aria-label="GRIPCON highlights">
   <div class="hs-track">
     ${heroSlides(I)}
@@ -193,9 +193,9 @@ page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating 
       <h2 style="margin:14px 0 8px">What are you <span class="lime">tiling?</span></h2>
       <p class="lead">Tap the option closest to your job and see the GRIPCON that fits.</p>
       <div class="opts" role="group" aria-label="Choose application">
-        <button class="opt" data-pick="303">${I.wall} Interior wall tiles — bathroom, kitchen, living room</button>
-        <button class="opt" data-pick="g307">${I.floor} Floor tiles — rooms, kitchens, passages</button>
-        <button class="opt" data-pick="g307">${I.layers} Floor and wall together / vitrified or porcelain tiles</button>
+        <button class="opt" data-pick="303">${I.wall} Interior walls &amp; floors — bathroom, kitchen, living room</button>
+        <button class="opt" data-pick="g307">${I.floor} Exterior walls &amp; floors — balcony, terrace, outdoor</button>
+        <button class="opt" data-pick="g307">${I.layers} Both interior and exterior areas together</button>
         <button class="opt" data-pick="g307">${I.building} Commercial space — showroom, shop, office</button>
       </div>
     </div>
@@ -216,7 +216,7 @@ page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating 
 <section class="section"><div class="wrap">
   <div class="head"><span class="eyebrow rv">Applications</span><h2 class="rv d1">Wherever tiles go, <span class="lime">GRIPCON holds.</span></h2></div>
   <div class="app-grid">
-    ${[['bath', 'Bathrooms', 'Wall tiles in bathrooms and washrooms.', '303 · G307'], ['kitchen', 'Kitchens', 'Backsplash and counter-side walls, plus kitchen floors.', '303 · G307'], ['floor', 'Living Floors', 'Rooms, halls and passages with ceramic or vitrified tiles.', 'G307'], ['building', 'Commercial', 'Showrooms, shops, offices and public interiors.', 'G307']].map(([i, t, d, f], n) => `<div class="app ${rv(n + 1)}">${I[i]}<h4>${t}</h4><p>${d}</p><span class="for">Use ${f}</span></div>`).join('')}
+    ${[['bath', 'Bathrooms', 'Wall tiles in bathrooms and washrooms.', '303 · G307'], ['kitchen', 'Kitchens', 'Backsplash and counter-side walls, plus kitchen floors.', '303 · G307'], ['floor', 'Living Floors', 'Rooms, halls and passages with ceramic or vitrified tiles.', '303 · G307'], ['building', 'Commercial', 'Showrooms, shops, offices and public interiors.', '303 · G307']].map(([i, t, d, f], n) => `<div class="app ${rv(n + 1)}">${I[i]}<h4>${t}</h4><p>${d}</p><span class="for">Use ${f}</span></div>`).join('')}
   </div>
   <p style="margin-top:28px"><a class="link-arrow" href="applications.html">All applications &amp; how to apply ${I.arrow}</a></p>
 </div></section>
@@ -254,11 +254,12 @@ page('products.html', 'Products — GRIPCON 303 & G307 Tile Adhesive', 'Explore 
     <tbody>
       <tr><th>Name</th><td>Tile Adhesive</td><td>Floor and Wall Tile Adhesive</td></tr>
       <tr><th>Classification</th><td>Type 1</td><td>Type 2 · C2T</td></tr>
-      <tr><th>Best for</th><td>Interior wall tiles</td><td>Floor and wall tiles</td></tr>
+      <tr><th>Best for</th><td>Interior wall / floor tiles</td><td>Interior + exterior wall / floor tiles</td></tr>
       <tr><th>Frost resistant</th><td>—</td><td>Yes</td></tr>
       <tr><th>Interior use only</th><td>Yes</td><td>—</td></tr>
+      <tr><th>Exterior use</th><td>—</td><td>Yes</td></tr>
       <tr><th>Water resistant</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th>Coverage</th><td>—</td><td>Good coverage</td></tr>
+      <tr><th>Coverage</th><td>≈ 33 sq ft per 20 kg bag</td><td>≈ 33 sq ft per 20 kg bag</td></tr>
       <tr><th>Easy to use · Eco friendly</th><td>Yes</td><td>Yes</td></tr>
       <tr><th>Pack size</th><td>20 kg</td><td>20 kg</td></tr>
     </tbody></table></div>
@@ -296,7 +297,7 @@ page('applications.html', 'Applications & How to Apply — GRIPCON Tile Adhesive
 <section class="section"><div class="wrap">
   <div class="head"><span class="eyebrow">Where to use</span><h2>Solutions for <span class="lime">every space</span></h2></div>
   <div class="app-grid">
-    ${[['bath', 'Bathrooms & washrooms', 'Wall tiles in wet-area bathrooms; use G307 for floors.', '303 · G307'], ['kitchen', 'Kitchens', 'Walls, backsplash zones and floors.', '303 · G307'], ['wall', 'Living room walls', 'Feature walls and accent cladding in dry interiors.', '303'], ['floor', 'Floors', 'Rooms, halls and corridors with ceramic, porcelain or vitrified tiles.', 'G307'], ['stairs', 'Stairs & landings', 'Risers and treads in interior stairways.', 'G307'], ['building', 'Showrooms & offices', 'High-footfall interior commercial spaces.', 'G307'], ['home', 'Residential projects', 'Apartments, villas and independent homes.', '303 · G307'], ['layers', 'Tile-on-tile', 'Over sound, clean old tiles after proper preparation.', 'G307']].map(([i, t, d, f], n) => `<div class="app ${rv(n % 4 + 1)}">${I[i]}<h4>${t}</h4><p>${d}</p><span class="for">Use ${f}</span></div>`).join('')}
+    ${[['bath', 'Bathrooms & washrooms', 'Wall and floor tiles in bathrooms and washrooms.', '303 · G307'], ['kitchen', 'Kitchens', 'Walls, backsplash zones and floors.', '303 · G307'], ['wall', 'Living room walls', 'Feature walls and accent cladding in dry interiors.', '303'], ['floor', 'Floors', 'Rooms, halls and corridors with ceramic, porcelain or vitrified tiles.', '303 · G307'], ['stairs', 'Exterior walls & floors', 'Balconies, terraces and outdoor wall and floor tiling.', 'G307'], ['building', 'Showrooms & offices', 'High-footfall commercial interiors.', '303 · G307'], ['home', 'Residential projects', 'Apartments, villas and independent homes.', '303 · G307'], ['layers', 'Tile-on-tile', 'Over sound, clean old tiles after proper preparation.', 'G307']].map(([i, t, d, f], n) => `<div class="app ${rv(n % 4 + 1)}">${I[i]}<h4>${t}</h4><p>${d}</p><span class="for">Use ${f}</span></div>`).join('')}
   </div>
 </div></section>
 <section class="section paper"><div class="wrap">
@@ -311,7 +312,7 @@ page('applications.html', 'Applications & How to Apply — GRIPCON Tile Adhesive
 </div></section>${ctaBlock}`);
 
 /* ---------- CALCULATOR ---------- */
-page('calculator.html', 'Tile Adhesive Coverage Calculator — GRIPCON', 'Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on area, tile size and trowel notch.', 'calculator.html', `
+page('calculator.html', 'Tile Adhesive Coverage Calculator — GRIPCON', 'Estimate how many 20 kg bags of GRIPCON tile adhesive you need based on your area — one bag covers about 33 sq ft.', 'calculator.html', `
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Calculator</div><h1>Coverage <span class="lime">Calculator</span></h1><p class="lead">Estimate how many 20 kg bags you need for your project.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="calc">
   <form class="panel" id="calcForm" onsubmit="return false">
@@ -319,21 +320,15 @@ page('calculator.html', 'Tile Adhesive Coverage Calculator — GRIPCON', 'Estima
       <div class="field"><label for="area">Area to tile</label><input id="area" type="number" min="1" step="any" value="500"></div>
       <div class="field"><label for="unit">Unit</label><select id="unit"><option value="sqft">Square feet</option><option value="sqm">Square metres</option></select></div>
     </div>
-    <div class="field"><label for="tile">Tile size</label><select id="tile">
-      <option value="6">Small — up to 300 × 300 mm (6 mm notch)</option>
-      <option value="8" selected>Medium — 300 × 600 / 600 × 600 mm (8 mm notch)</option>
-      <option value="10">Large — 600 × 1200 / 800 × 800 mm (10 mm notch)</option>
-      <option value="12">Extra large — 800 × 1600 mm and above (12 mm notch)</option>
-    </select></div>
     <div class="row2">
-      <div class="field"><label for="waste">Wastage allowance (%)</label><input id="waste" type="number" min="0" max="30" value="8"></div>
-      <div class="field"><label for="prod">Product</label><select id="prod"><option value="303">GRIPCON 303 (interior wall)</option><option value="g307">GRIPCON G307 (floor &amp; wall)</option></select></div>
+      <div class="field"><label for="waste">Extra for wastage (%) — optional</label><input id="waste" type="number" min="0" max="30" value="0"></div>
+      <div class="field"><label for="prod">Product</label><select id="prod"><option value="303">GRIPCON 303 (interior)</option><option value="g307">GRIPCON G307 (interior + exterior)</option></select></div>
     </div>
-    <p class="note">This is an indicative estimate. Actual consumption depends on tile back, surface flatness, trowel and applicator. Confirm with the technical data sheet.</p>
+    <p class="note">One 20 kg bag covers about 33 sq ft. Actual coverage can vary with the surface, tile and applicator.</p>
   </form>
   <div class="out"><span class="eyebrow">You will need approx.</span>
     <div class="big"><span id="bags">0</span><small>× 20 kg bags</small></div>
-    <dl><div><dt>Total quantity</dt><dd id="kg">—</dd></div><div><dt>Area</dt><dd id="sqm">—</dd></div><div><dt>Assumed use</dt><dd id="rate">—</dd></div></dl>
+    <dl><div><dt>Total quantity</dt><dd id="kg">—</dd></div><div><dt>Area</dt><dd id="sqm">—</dd></div><div><dt>Coverage used</dt><dd id="rate">—</dd></div></dl>
     <a class="btn btn-primary" id="calcCta" href="contact.html" style="justify-self:start">Get a quote ${I.arrow}</a>
   </div>
 </div></div></section>`);

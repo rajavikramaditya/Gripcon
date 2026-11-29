@@ -66,8 +66,8 @@
 
   /* product selector */
   var P = {
-    '303': { img: 'assets/img/g303.png', t: 'GRIPCON 303', n: '303', d: 'Type 1 tile adhesive for interior wall tiles — easy to apply, strong bond, water resistant.', u: 'product-303.html' },
-    'g307': { img: 'assets/img/g307.png', t: 'GRIPCON G307', n: 'G307', d: 'Type 2 · C2T floor and wall tile adhesive with good coverage and frost resistance.', u: 'product-g307.html' }
+    '303': { img: 'assets/img/g303.png', t: 'GRIPCON 303', n: '303', d: 'Type 1 tile adhesive for interior wall and floor tiles — easy to apply, strong bond, water resistant.', u: 'product-303.html' },
+    'g307': { img: 'assets/img/g307.png', t: 'GRIPCON G307', n: 'G307', d: 'Type 2 · C2T adhesive for interior and exterior wall and floor tiles — good coverage and frost resistance.', u: 'product-g307.html' }
   };
   var res = $('#result');
   $$('.opt').forEach(function (b) {
@@ -81,15 +81,15 @@
   /* calculator */
   var form = $('#calcForm');
   if (form) {
-    var RATE = { 6: 3, 8: 4, 10: 5, 12: 6 }; // indicative kg per sq m
+    var COVER = 33; // sq ft covered by one 20 kg bag (as advised by the manufacturer)
     var calc = function () {
-      var a = parseFloat($('#area').value) || 0, sqm = $('#unit').value === 'sqft' ? a * 0.092903 : a;
-      var rate = RATE[$('#tile').value], w = Math.max(0, parseFloat($('#waste').value) || 0);
-      var kg = sqm * rate * (1 + w / 100), bags = Math.ceil(kg / 20);
+      var a = parseFloat($('#area').value) || 0, sqft = $('#unit').value === 'sqm' ? a * 10.7639 : a;
+      var w = Math.max(0, parseFloat($('#waste').value) || 0);
+      var bags = Math.ceil((sqft * (1 + w / 100)) / COVER - 1e-9);
       $('#bags').textContent = a > 0 ? bags : 0;
-      $('#kg').textContent = kg.toFixed(0) + ' kg';
-      $('#sqm').textContent = sqm.toFixed(1) + ' m²';
-      $('#rate').textContent = '≈ ' + rate + ' kg/m² + ' + w + '% wastage';
+      $('#kg').textContent = (a > 0 ? bags * 20 : 0) + ' kg';
+      $('#sqm').textContent = Math.round(sqft) + ' sq ft (' + (sqft / 10.7639).toFixed(1) + ' m²)';
+      $('#rate').textContent = '1 bag = ' + COVER + ' sq ft' + (w ? ' + ' + w + '% wastage' : '');
       $('#calcCta').href = 'contact.html?product=' + $('#prod').value + '&qty=' + bags;
     };
     $$('input,select', form).forEach(function (e) { e.addEventListener('input', calc); });
