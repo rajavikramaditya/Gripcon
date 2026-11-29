@@ -1,4 +1,4 @@
-# GRIPCON — Premium Tile Adhesive (by The Homez, Orai)
+# GRIPCON — Premium Tile Adhesive
 
 Static showroom-style website. No framework needed; deploys as-is to Vercel / Netlify / GitHub Pages.
 

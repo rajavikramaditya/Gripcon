@@ -7,7 +7,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 import { readFileSync as rf } from 'node:fs';
 const CFG = (() => { const w = {}; new Function('window', rf(join(ROOT, 'assets/js/config.js'), 'utf8'))(w); return w.GRIPCON; })();
 const SITE_URL = 'https://gripcon.vercel.app'; // change when the final domain is connected
-const LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'GRIPCON', alternateName: 'GRIPCON by The Homez', url: SITE_URL, logo: SITE_URL + '/assets/img/logo-full.png', slogan: 'Building Trust Creating Homes', telephone: CFG.phone, address: { '@type': 'PostalAddress', addressLocality: 'Orai', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' } }) + '</script>';
+const LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'GRIPCON', url: SITE_URL, logo: SITE_URL + '/assets/img/logo-full.png', slogan: 'Building Trust Creating Homes', telephone: CFG.phone, areaServed: 'IN' }) + '</script>';
 
 const ic = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra} aria-hidden="true">${d}</svg>`;
 const I = {
@@ -78,7 +78,7 @@ const FAQ = [
   ['How do I mix and apply it?', 'Add the powder to clean water in the recommended ratio on the pack, mix to a lump-free paste, let it rest briefly and re-mix. Spread with the straight edge of a trowel, comb with the notched edge, and press each tile firmly with a slight twisting motion. Fix only as much area as you can tile before a skin forms.'],
   ['When can I grout and walk on the tiles?', 'Wait until the adhesive has cured as stated on the pack or data sheet before grouting and light foot traffic. Allow longer in cold or humid conditions and for heavy loads.'],
   ['What does “Type 1” and “Type 2 · C2T” mean?', 'These are performance classes for cementitious tile adhesives. Type 2 is the higher-performance class, generally intended for denser tiles and more demanding conditions. The “T” indicates reduced slip, so tiles stay in place on vertical surfaces. GRIPCON 303 is Type 1; GRIPCON G307 is Type 2 · C2T.'],
-  ['Where can I buy GRIPCON?', 'GRIPCON is brought to you by The Homez, Orai. Use the enquiry form or call us for the nearest stockist, bulk project pricing and delivery.'],
+  ['Where can I buy GRIPCON?', 'Use the enquiry form, call or WhatsApp us for the nearest stockist, bulk project pricing and delivery.'],
 ];
 
 const cfg = '<script src="assets/js/config.js"></script>';
@@ -108,7 +108,7 @@ ${page === 'index' ? LD : ''}
 
 const header = (active) => `
 <header class="hdr" id="hdr"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="GRIPCON home"><img src="assets/img/wordmark.png" alt="GRIPCON — Building Trust Creating Homes" width="190" height="46"></a>
+  <a class="brand" href="index.html" aria-label="GRIPCON — Building Trust Creating Homes"><span class="lockup"><img class="mono" src="assets/img/icon.png" alt="" width="58" height="52"><span class="bstack"><img class="wm" src="assets/img/wordmark.png" alt="GRIPCON" width="236" height="36"><img class="tl" src="assets/img/tagline.png" alt="Building Trust Creating Homes" width="236" height="8"></span></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav class="nav" id="nav">
     ${NAV.map(([h, l]) => `<a href="${h}"${h === active ? ' class="on"' : ''}>${l}</a>`).join('')}
@@ -119,16 +119,16 @@ const header = (active) => `
 const footer = () => `
 <footer class="ftr"><div class="wrap">
   <div class="fgrid">
-    <div><img src="assets/img/logo-full.png" alt="GRIPCON by The Homez" width="140" height="70" style="height:90px;width:auto"><p>Premium tile adhesive engineered for strong bonds and lasting finishes. ${TAG}</p></div>
+    <div><span class="lockup flock"><img class="mono" src="assets/img/icon.png" alt="" width="58" height="52"><span class="bstack"><img class="wm" src="assets/img/wordmark.png" alt="GRIPCON" width="236" height="36"><img class="tl" src="assets/img/tagline.png" alt="Building Trust Creating Homes" width="236" height="8"></span></span><p>Premium tile adhesive engineered for strong bonds and lasting finishes. ${TAG}</p></div>
     <div><h5>Explore</h5><ul>${NAV.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
     <div><h5>Products</h5><ul><li><a href="product-303.html">GRIPCON 303</a></li><li><a href="product-g307.html">GRIPCON G307</a></li><li><a href="calculator.html">Coverage Calculator</a></li><li><a href="contact.html">Dealer Enquiry</a></li></ul></div>
     <div><h5>Contact</h5><ul>
-      <li data-addr></li>
+      <li data-hide-empty="address" data-addr></li>
       <li data-hide-empty="phone"><a data-phone href="#"></a></li>
       <li data-hide-empty="email"><a data-email href="#"></a></li>
     </ul></div>
   </div>
-  <div class="fbot"><span>© <span id="yr">2026</span> GRIPCON · A brand by The Homez, Orai. All rights reserved.</span><span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a></span></div>
+  <div class="fbot"><span>© <span id="yr">2026</span> GRIPCON. All rights reserved.</span><span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a></span></div>
   <p class="fnote">ISO 9001:2015 certified company · Specifications as per product pack &amp; technical data sheet.</p>
   <p class="credit">Designed &amp; developed by <b>OrbitCore</b></p>
 </div></footer>
@@ -142,7 +142,7 @@ const ctaBlock = `
 <section class="section"><div class="wrap"><div class="cta rv">
   <span class="eyebrow">Let’s build together</span>
   <h2>Planning a project? Get the right adhesive, right on time.</h2>
-  <p class="lead">Talk to The Homez team for dealer pricing, bulk orders and on-site guidance.</p>
+  <p class="lead">Talk to the GRIPCON team for dealer pricing, bulk orders and on-site guidance.</p>
   <div class="hero-cta"><a class="btn btn-primary" href="contact.html">Send an Enquiry ${I.arrow}</a><a class="btn btn-ghost" href="products.html">View Products</a></div>
 </div></div></section>`;
 
@@ -158,7 +158,7 @@ const prodCard = (k) => {
 const page = (file, title, desc, active, body) => writeFileSync(join(ROOT, file), head(title, desc, file.replace('.html', '')) + header(active) + body + footer());
 
 /* ---------- HOME ---------- */
-page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive by The Homez, Orai. 303 for interior wall tiles and G307 (Type 2 · C2T) for floor and wall tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
+page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive. 303 for interior wall tiles and G307 (Type 2 · C2T) for floor and wall tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
 <section class="hs" id="hs" aria-roledescription="carousel" aria-label="GRIPCON highlights">
   <div class="hs-track">
     ${heroSlides(I)}
@@ -226,15 +226,15 @@ page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating 
   <div class="rv d1"><span class="eyebrow">Quality you can trust</span>
     <h2 style="margin:14px 0 12px">Backed by a <span class="lime">certified</span> quality system.</h2>
     <p class="lead">GRIPCON is produced by an ISO 9001:2015 certified company, with consistency from batch to batch as the goal of every bag.</p>
-    <ul class="qlist">${['Consistent, factory-blended formulation', 'Clearly classified: Type 1 and Type 2 · C2T', 'Packed in 20 kg bags for easy handling', 'Dealer and project support from The Homez'].map(t => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
+    <ul class="qlist">${['Consistent, factory-blended formulation', 'Clearly classified: Type 1 and Type 2 · C2T', 'Packed in 20 kg bags for easy handling', 'Dealer and project support from the GRIPCON team'].map(t => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
   </div>
 </div></div></section>
 
 <section class="section paper"><div class="wrap"><div class="about">
   <div class="about-img rv"><img src="assets/img/banner-duo.jpg" alt="GRIPCON 303 and G307 tile adhesive bags" loading="lazy"></div>
   <div class="rv d2"><span class="eyebrow">The Brand</span>
-    <h2 style="margin:14px 0 16px">GRIPCON by <span style="color:#4a6b00">The Homez</span></h2>
-    <p class="muted">GRIPCON is the new tile-adhesive brand from The Homez, Orai, led by <b>Sanchay Gupta</b>. Our promise is in the tagline — <i>Building Trust, Creating Homes</i> — a product you can rely on, and a team that stands behind every bag.</p>
+    <h2 style="margin:14px 0 16px">The GRIPCON <span style="color:#4a6b00">promise</span></h2>
+    <p class="muted">GRIPCON is a premium tile-adhesive brand built on one promise — <i>Building Trust, Creating Homes</i>. A product you can rely on, and a team that stands behind every bag.</p>
     <div class="statrow"><div class="stat"><b>2</b><span>Products in the range</span></div><div class="stat"><b>20 kg</b><span>Convenient pack size</span></div><div class="stat"><b>ISO</b><span>9001:2015 certified</span></div></div>
     <p style="margin-top:28px"><a class="btn btn-primary" href="about.html">About GRIPCON ${I.arrow}</a></p>
   </div>
@@ -339,13 +339,13 @@ page('calculator.html', 'Tile Adhesive Coverage Calculator — GRIPCON', 'Estima
 </div></div></section>`);
 
 /* ---------- ABOUT ---------- */
-page('about.html', 'About GRIPCON — Building Trust Creating Homes', 'GRIPCON is a premium tile adhesive brand by The Homez, Orai, led by Sanchay Gupta. ISO 9001:2015 certified company.', 'about.html', `
+page('about.html', 'About GRIPCON — Building Trust Creating Homes', 'GRIPCON is a premium tile adhesive brand. ISO 9001:2015 certified company.', 'about.html', `
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / About</div><h1>Building Trust. <span class="lime">Creating Homes.</span></h1><p class="lead">The story and promise behind GRIPCON.</p></div></section>
 <section class="section"><div class="wrap"><div class="about">
   <div class="rv"><img style="border-radius:28px;border:1px solid var(--line)" src="assets/img/banner-wide.jpg" alt="GRIPCON tile adhesive range" loading="lazy"></div>
   <div class="rv d2"><span class="eyebrow">Who we are</span><h2 style="margin:14px 0 16px">A brand built on <span class="lime">grip.</span></h2>
-    <p class="lead">GRIPCON is a new premium tile-adhesive brand launched by <b style="color:#fff">The Homez</b> in Orai, Uttar Pradesh. We believe a great tile job starts with what you cannot see — the bond beneath the tile.</p>
-    <p class="lead" style="margin-top:14px">Under the leadership of <b style="color:#fff">Sanchay Gupta</b>, our focus is simple: dependable products, honest guidance and service that earns the trust of homeowners, contractors and dealers.</p>
+    <p class="lead">GRIPCON is a premium tile-adhesive brand. We believe a great tile job starts with what you cannot see — the bond beneath the tile.</p>
+    <p class="lead" style="margin-top:14px">Our focus is simple: dependable products, honest guidance and service that earns the trust of homeowners, contractors and dealers.</p>
   </div>
 </div></div></section>
 <section class="section alt"><div class="wrap">
@@ -365,20 +365,19 @@ page('faq.html', 'FAQ — GRIPCON Tile Adhesive', 'Answers to common questions a
 ${ctaBlock}`);
 
 /* ---------- CONTACT ---------- */
-page('contact.html', 'Contact & Dealer Enquiry — GRIPCON', 'Contact The Homez, Orai for GRIPCON tile adhesive: dealer enquiries, bulk project orders and technical support.', 'contact.html', `
+page('contact.html', 'Contact & Dealer Enquiry — GRIPCON', 'Contact GRIPCON for tile adhesive: dealer enquiries, bulk project orders and technical support.', 'contact.html', `
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><h1>Contact &amp; <span class="lime">Dealer Enquiry</span></h1><p class="lead">Tell us what you are building — we will get back with the right product, pricing and delivery.</p></div></section>
 <section class="section paper"><div class="wrap"><div class="contact">
   <div class="cinfo">
-    <div class="ci" style="background:var(--bg-solid);color:#fff">${I.pin}<div><b>The Homez</b><span data-addr></span></div></div>
+    <div class="ci" data-hide-empty="address" style="background:var(--bg-solid);color:#fff">${I.pin}<div><b>Address</b><span data-addr></span></div></div>
     <div class="ci" data-hide-empty="phone" style="background:var(--bg-solid);color:#fff">${I.phone}<div><b>Call / WhatsApp</b><span><a data-phone href="#"></a></span></div></div>
     <div class="ci" data-hide-empty="email" style="background:var(--bg-solid);color:#fff">${I.mail}<div><b>Email</b><span><a data-email href="#"></a></span></div></div>
-    <div class="ci" style="background:var(--bg-solid);color:#fff">${I.shield}<div><b>Owner</b><span>Sanchay Gupta</span></div></div>
   </div>
   <form class="panel" id="enqForm" novalidate>
     <div class="row2"><div class="field"><label for="n">Your name</label><input id="n" required autocomplete="name"></div><div class="field"><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div></div>
     <div class="row2"><div class="field"><label for="w">I am a</label><select id="w"><option>Homeowner</option><option>Contractor / Mason</option><option>Architect / Designer</option><option>Dealer / Retailer</option><option>Builder / Developer</option></select></div>
     <div class="field"><label for="pr">Product</label><select id="pr"><option>GRIPCON 303</option><option>GRIPCON G307</option><option>Not sure — advise me</option></select></div></div>
-    <div class="field"><label for="c">City / Site location</label><input id="c" value="Orai" autocomplete="address-level2"></div>
+    <div class="field"><label for="c">City / Site location</label><input id="c" autocomplete="address-level2" placeholder="e.g. your city"></div>
     <div class="field"><label for="m">Message / quantity required</label><textarea id="m" rows="4" placeholder="e.g. 500 sq ft bathroom wall tiles"></textarea></div>
     <button class="btn btn-primary" type="submit">Send Enquiry ${I.arrow}</button>
     <div class="form-ok" id="formOk"></div>
@@ -392,8 +391,8 @@ const legal = (file, title, desc, h1, body) => page(file, title + ' — GRIPCON'
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / ${h1}</div><h1>${h1}</h1><p class="lead">Last updated: ${LEGAL_DATE}</p></div></section>
 <section class="section paper"><div class="wrap"><article class="legal">${body}</article></div></section>`);
 
-legal('privacy-policy.html', 'Privacy Policy', 'How GRIPCON by The Homez collects, uses and protects information submitted through this website.', 'Privacy Policy', `
-<p>This Privacy Policy explains how <b>The Homez</b> (“we”, “us”), the company behind the <b>GRIPCON</b> brand, handles information when you use this website. By using the site you agree to this policy.</p>
+legal('privacy-policy.html', 'Privacy Policy', 'How GRIPCON collects, uses and protects information submitted through this website.', 'Privacy Policy', `
+<p>This Privacy Policy explains how <b>GRIPCON</b> (“we”, “us”) handles information when you use this website. By using the site you agree to this policy.</p>
 <h2>1. Information we collect</h2>
 <ul><li><b>Enquiry details</b> you choose to send us through the contact form, WhatsApp, phone or email — such as your name, phone number, city, the product you are interested in and your message.</li>
 <li><b>Basic technical data</b> that web servers record automatically, such as IP address, browser type and pages visited, used for security and to keep the site running.</li></ul>
@@ -415,10 +414,10 @@ legal('privacy-policy.html', 'Privacy Policy', 'How GRIPCON by The Homez collect
 <h2>9. Changes</h2>
 <p>We may update this policy from time to time. The latest version will always be on this page.</p>
 <h2>10. Contact</h2>
-<p>The Homez, ${CFG.address.replace('The Homez, ', '')}<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
+<p>GRIPCON<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
 
 legal('terms-and-conditions.html', 'Terms & Conditions', 'Terms of use for the GRIPCON website and the information provided about GRIPCON tile adhesives.', 'Terms &amp; Conditions', `
-<p>Welcome to the GRIPCON website, operated by <b>The Homez</b>, Orai. By using this website you agree to the following terms.</p>
+<p>Welcome to the GRIPCON website, operated by <b>GRIPCON</b>. By using this website you agree to the following terms.</p>
 <h2>1. Use of the website</h2>
 <p>The website is provided for general information about GRIPCON tile adhesives. You agree to use it lawfully and not to misuse, copy or attempt to disrupt it.</p>
 <h2>2. Product information</h2>
@@ -428,17 +427,17 @@ legal('terms-and-conditions.html', 'Terms & Conditions', 'Terms of use for the G
 <h2>4. Enquiries, prices and orders</h2>
 <p>An enquiry is not a contract. Prices, availability and delivery terms are confirmed in writing (including by WhatsApp or invoice) at the time of order and may change without notice.</p>
 <h2>5. Warranties and liability</h2>
-<p>Information on this website is provided “as is”. To the extent permitted by law, The Homez is not liable for any loss arising from reliance on the website content or from use of products contrary to the pack and data-sheet instructions. Nothing here limits any right you have under applicable consumer law.</p>
+<p>Information on this website is provided “as is”. To the extent permitted by law, GRIPCON is not liable for any loss arising from reliance on the website content or from use of products contrary to the pack and data-sheet instructions. Nothing here limits any right you have under applicable consumer law.</p>
 <h2>6. Intellectual property</h2>
-<p>GRIPCON, the GRIPCON logo, product names, packaging designs and website content belong to The Homez or its licensors. You may not reproduce or use them for commercial purposes without written permission.</p>
+<p>GRIPCON, the GRIPCON logo, product names, packaging designs and website content belong to GRIPCON or its licensors. You may not reproduce or use them for commercial purposes without written permission.</p>
 <h2>7. Third-party links</h2>
 <p>Any third-party links or services (for example WhatsApp) are outside our control and governed by their own terms.</p>
 <h2>8. Governing law</h2>
-<p>These terms are governed by the laws of India. Courts at Orai, Uttar Pradesh shall have jurisdiction, subject to applicable law.</p>
+<p>These terms are governed by the laws of India. Disputes are subject to the jurisdiction of the competent courts in India, as per applicable law.</p>
 <h2>9. Changes to these terms</h2>
 <p>We may revise these terms at any time by updating this page.</p>
 <h2>10. Contact</h2>
-<p>The Homez, ${CFG.address.replace('The Homez, ', '')}<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
+<p>GRIPCON<br>Phone / WhatsApp: <a href="tel:${CFG.phone.replace(/[^+\d]/g, '')}">${CFG.phone}</a></p>`);
 
 /* ---------- 404, robots, sitemap ---------- */
 page('404.html', 'Page not found — GRIPCON', 'The page you are looking for could not be found.', '', `

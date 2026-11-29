@@ -39,7 +39,7 @@ export function extra(I) {
   const build = `
     <div class="hs-slide s-build active"><div class="wrap two">
       <div class="hero-copy">
-        <span class="eyebrow">Premium Tiles Adhesive · by The Homez</span>
+        <span class="eyebrow">Premium Tiles Adhesive</span>
         <h1>Strong Bonds.<span class="lime">Lasting Homes.</span></h1>
         <p class="hindi">हर ब्लॉक को दे मज़बूत जोड़</p>
         <p class="lead">GRIPCON is a premium tile adhesive range engineered for a secure, even bond — from bathroom walls to living-room floors.</p>
