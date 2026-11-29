@@ -310,7 +310,7 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 /* hero slider */
 .hs{position:relative;height:clamp(620px,100svh,920px);overflow:hidden;background:var(--bg);isolation:isolate}
 .hs-track{position:absolute;inset:0}
-.hs-slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;z-index:0}
+.hs-slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;z-index:0}
 .hs-slide.active{opacity:1;visibility:visible;z-index:1}
 .hs-slide .hero-copy>*{opacity:0;transform:translateY(24px)}
 .hs-slide.active .hero-copy>*{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
@@ -331,7 +331,7 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 .hs-dots{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;display:flex;gap:10px}
 .hs-dots button{width:34px;height:5px;border-radius:5px;border:0;background:rgba(255,255,255,.35);cursor:pointer;transition:.3s;position:relative;overflow:hidden;padding:0}
 .hs-dots button.on{background:rgba(255,255,255,.35)}
-.hs-dots button.on::after{content:"";position:absolute;inset:0;background:var(--lime);transform-origin:left;animation:fill 6s linear forwards}
+.hs-dots button.on::after{content:"";position:absolute;inset:0;background:var(--lime);transform-origin:left;animation:fill 4s linear forwards}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hs:hover .hs-dots button.on::after{animation-play-state:paused}
 .hero-copy .lead{max-width:52ch}
@@ -399,7 +399,7 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 .wall i:nth-child(3n){background:linear-gradient(135deg,#c6f000,#8fb300)}
 .wall i:nth-child(5n+2){background:linear-gradient(135deg,#1c6e4b,#0b3d2a)}
 .wall i:nth-child(7n+1){background:linear-gradient(135deg,#f4ea16,#c9bf00)}
-.s-lay.active .wall i{animation:tilein .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .3s)}
+.s-lay.active .wall i{animation:tilein .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*40ms + .15s)}
 @keyframes tilein{60%{transform:translateY(6px) rotateX(-6deg)}to{opacity:1;transform:none}}
 .lay-bag{position:absolute;right:2%;bottom:-2%;height:84%;width:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7));animation:float 6s ease-in-out infinite;z-index:2}
 .trowel{position:absolute;left:0;bottom:6%;width:200px;z-index:3;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5));animation:swing 3.6s ease-in-out infinite;transform-origin:20% 90%}
