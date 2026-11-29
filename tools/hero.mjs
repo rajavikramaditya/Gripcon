@@ -4,7 +4,19 @@ export function heroSlides(I) {
   const tiles = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
 
   const myth = `
-    <div class="hs-slide s-myth"><div class="wrap two">
+    <div class="hs-slide s-myth"><svg class="myth-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><radialGradient id="mglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+      <filter id="blur20"><feGaussianBlur stdDeviation="22"/></filter></defs>
+      <circle cx="1020" cy="560" r="430" fill="url(#mglow)" class="mglow"/>
+      <g class="ruin-l"><path d="M0 900 V250 L74 232 L96 304 L156 282 L178 356 L240 334 L262 430 L318 410 L340 900Z" fill="#1c0e09"/>
+        <g fill="#4a2414" opacity=".8"><rect x="30" y="330" width="30" height="40"/><rect x="90" y="400" width="30" height="40"/><rect x="30" y="470" width="30" height="40"/><rect x="150" y="470" width="30" height="40"/><rect x="90" y="540" width="30" height="40"/><rect x="220" y="540" width="30" height="40"/><rect x="30" y="610" width="30" height="40"/><rect x="150" y="610" width="30" height="40"/></g>
+        <path d="M200 340 L184 410 L214 430 L196 520" fill="none" stroke="#ff7a2a" stroke-width="3" opacity=".6"/></g>
+      <g class="ruin-r"><path d="M1440 900 V190 L1366 214 L1344 296 L1286 274 L1262 362 L1204 340 L1182 452 L1130 432 L1108 900Z" fill="#1c0e09"/>
+        <g fill="#4a2414" opacity=".8"><rect x="1370" y="300" width="30" height="40"/><rect x="1310" y="390" width="30" height="40"/><rect x="1370" y="470" width="30" height="40"/><rect x="1240" y="470" width="30" height="40"/><rect x="1310" y="550" width="30" height="40"/><rect x="1370" y="630" width="30" height="40"/></g>
+        <path d="M1240 360 L1262 430 L1228 452 L1250 540" fill="none" stroke="#ff7a2a" stroke-width="3" opacity=".6"/></g>
+      <g class="debris" fill="#2a120a"><polygon points="560,120 600,100 616,140 576,160"/><polygon points="760,200 790,184 806,214 778,230"/><polygon points="1180,140 1212,126 1224,160 1194,172"/><polygon points="300,160 330,150 340,184 310,192"/><polygon points="940,90 966,84 972,112 946,118"/><polygon points="1040,260 1070,246 1082,278 1052,290"/></g>
+      <g filter="url(#blur20)" fill="#ffb36b" opacity=".35"><ellipse cx="300" cy="880" rx="260" ry="46"/><ellipse cx="1150" cy="885" rx="300" ry="50"/><ellipse cx="720" cy="900" rx="400" ry="40"/></g>
+    </svg><div class="wrap two">
       <div class="hero-copy">
         <span class="eyebrow">Myth vs Fact</span>
         <h2 class="mb">MYTH<br><span>BUSTERS</span></h2>

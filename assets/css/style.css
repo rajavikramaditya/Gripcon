@@ -540,3 +540,38 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 .lay-bag{filter:drop-shadow(0 24px 22px rgba(0,0,0,.45))}
 .hs:has(.s-lay.active) .hs-arrow{border-color:rgba(2,20,13,.35);background:rgba(255,255,255,.6);color:var(--ink)}
 @media(max-width:860px){.s-lay::after{height:6%}}
+
+/* ===== myth busters: static, professional backdrop (no spinning rays) ===== */
+.hs-slide.s-myth{background:linear-gradient(180deg,#120805 0%,#3a1408 38%,#8a3510 72%,#d9650f 100%)}
+.s-myth::before{display:none}
+.s-myth::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(0,0,0,.3) 1.2px,transparent 1.6px) 0 0/11px 11px;opacity:.28;mix-blend-mode:multiply}
+.myth-bg{position:absolute;inset:0;width:100%;height:100%}
+.myth-bg .mglow{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.myth-bg .debris{animation:debris 6s ease-in-out infinite alternate}
+@keyframes debris{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(16px) rotate(1.5deg)}}
+.s-myth .wrap{position:relative;z-index:1}
+
+/* ===== range slide: tile showroom ===== */
+.hs-slide.s-spot{
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.07) 0%,transparent 30%,rgba(255,255,255,.05) 55%,transparent 80%),
+    linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/190px 130px,
+    linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px) 0 0/190px 130px,
+    linear-gradient(180deg,#0e2b20 0%,#165139 62%,#0b2a1e 100%)}
+.s-spot .spot-rays{display:none}
+.spot-lights{position:absolute;inset:0;pointer-events:none}
+.spot-lights i{position:absolute;top:-6%;width:340px;height:92%;background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(255,245,170,.30) 172deg,rgba(255,245,170,.30) 188deg,transparent 200deg);filter:blur(6px);animation:rays 7s ease-in-out infinite alternate}
+.spot-lights i:nth-child(1){left:42%}.spot-lights i:nth-child(2){left:62%;animation-delay:-2s}.spot-lights i:nth-child(3){left:80%;animation-delay:-4s}
+.s-spot .floor{position:absolute;left:-30%;right:-30%;bottom:-34%;height:62%;z-index:0;
+  background:repeating-conic-gradient(#e9ece4 0 25%,#27382f 0 50%) 0 0/150px 150px;
+  transform:perspective(560px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%);mask-image:linear-gradient(180deg,transparent 0,#000 35%);opacity:.85}
+.s-spot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(2,20,13,.55))}
+.s-spot .pod{display:none}
+.s-spot .pb{bottom:9%;-webkit-box-reflect:below 2px linear-gradient(transparent 62%,rgba(255,255,255,.28))}
+.s-spot .stick{bottom:22%}.s-spot .iso-ring{bottom:20%}
+@media(max-width:860px){
+  .s-spot .floor{height:50%;bottom:-26%}
+  .s-spot .pb{bottom:7%}
+  .spot-lights i{display:block;width:220px}
+}

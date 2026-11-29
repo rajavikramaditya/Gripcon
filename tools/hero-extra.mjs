@@ -90,7 +90,7 @@ export function extra(I) {
   /* ---------- slide 4: product showcase with floating badges ---------- */
   const badge = (cls, icon, label) => `<div class="fb ${cls}">${icon}<span>${label}</span></div>`;
   const spot = `
-    <div class="hs-slide s-spot"><div class="spot-rays" aria-hidden="true"></div><div class="wrap two">
+    <div class="hs-slide s-spot"><div class="spot-rays" aria-hidden="true"></div><div class="spot-lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="floor" aria-hidden="true"></div><div class="wrap two">
       <div class="hero-copy">
         <span class="eyebrow">The GRIPCON range</span>
         <h2 class="h1like">Two grades.<br><span class="lime">One promise.</span></h2>
