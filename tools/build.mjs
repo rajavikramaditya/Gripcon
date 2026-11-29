@@ -7,7 +7,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 import { readFileSync as rf } from 'node:fs';
 const CFG = (() => { const w = {}; new Function('window', rf(join(ROOT, 'assets/js/config.js'), 'utf8'))(w); return w.GRIPCON; })();
 const SITE_URL = 'https://gripcon.vercel.app'; // change when the final domain is connected
-const LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'GRIPCON', url: SITE_URL, logo: SITE_URL + '/assets/img/logo-full.png', slogan: 'Building Trust Creating Homes', telephone: CFG.phone, areaServed: 'IN' }) + '</script>';
+const LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'GRIPCON', url: SITE_URL, logo: SITE_URL + '/assets/img/logo-lockup.png', slogan: 'Building Trust Creating Homes', telephone: CFG.phone, areaServed: 'IN' }) + '</script>';
 
 const ic = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra} aria-hidden="true">${d}</svg>`;
 const I = {
