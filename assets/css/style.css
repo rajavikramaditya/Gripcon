@@ -586,3 +586,16 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
 .hdr.solid .lockup .mono{height:44px}
 .flock{margin-bottom:18px}.flock .mono{height:64px}.flock .bstack{width:250px}
 @media(max-width:560px){.lockup{gap:8px}.lockup .mono{height:40px}.bstack{width:168px;gap:4px}.hdr.solid .lockup .mono{height:38px}}
+
+/* myth busters: red cross + BUSTED stamp on the cement bag */
+.s-myth .xmark path{stroke-dasharray:1;stroke-dashoffset:0}
+.s-myth .stamp{transform-box:fill-box;transform-origin:center}
+.s-myth.active .xmark path:nth-child(odd){animation:xdraw .35s .7s ease-out both}
+.s-myth.active .xmark path:nth-child(even){animation:xdraw .35s 1.05s ease-out both}
+.s-myth.active .xmark .x1{animation-delay:.7s}.s-myth.active .xmark .x2{animation-delay:1.05s}
+.s-myth.active .xmark path:nth-child(1){animation-delay:.7s}.s-myth.active .xmark path:nth-child(2){animation-delay:1.05s}
+.s-myth.active .stamp{animation:stampin .45s 1.5s cubic-bezier(.2,1.6,.4,1) both}
+.s-myth.active .bag-a{animation-name:wob2,hit;animation-duration:3.2s,.5s;animation-delay:0s,1.05s;animation-iteration-count:infinite,1;animation-fill-mode:none,none}
+@keyframes xdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes stampin{from{opacity:0;transform:scale(2.6) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes hit{0%,100%{filter:none}30%{filter:brightness(.7) saturate(.4)}}

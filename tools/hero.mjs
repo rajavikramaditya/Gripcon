@@ -41,6 +41,14 @@ export function heroSlides(I) {
             <path d="M68 190 Q112 160 118 190 Q124 160 168 190 Q150 222 118 206 Q88 222 68 190Z" fill="#171717"/>
             <rect x="52" y="248" width="150" height="40" rx="6" fill="#d9d9d1" stroke="#2b2b29" stroke-width="4" transform="rotate(-5 127 268)"/>
             <text x="127" y="276" text-anchor="middle" font-size="26" font-weight="800" fill="#2b2b29" transform="rotate(-5 127 268)">CEMENT</text>
+            <g class="xmark" fill="none" stroke-linecap="round">
+              <path pathLength="1" d="M52 78 L206 330" stroke="#2b0a0a" stroke-width="30"/><path pathLength="1" d="M206 78 L52 330" stroke="#2b0a0a" stroke-width="30"/>
+              <path class="x1" pathLength="1" d="M52 78 L206 330" stroke="#ff2a2a" stroke-width="18"/><path class="x2" pathLength="1" d="M206 78 L52 330" stroke="#ff2a2a" stroke-width="18"/>
+            </g>
+            <g transform="translate(124,210) rotate(-14)"><g class="stamp">
+              <rect x="-92" y="-26" width="184" height="52" rx="8" fill="#fff6f0" stroke="#ff2a2a" stroke-width="6"/>
+              <text x="0" y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#ff2a2a" letter-spacing="2">BUSTED!</text>
+            </g></g>
             <path d="M222 60 l-26 46 l30 12 l-34 60" fill="none" stroke="#ff3b30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="crack"/>
           </g>
           <!-- GRIPCON bag with megaphone -->
