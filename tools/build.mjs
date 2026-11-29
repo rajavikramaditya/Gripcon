@@ -1,5 +1,6 @@
 // Static site generator for GRIPCON. Run: node tools/build.mjs  (writes HTML into repo root)
 import { writeFileSync } from 'node:fs';
+import { heroSlides } from './hero.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -160,29 +161,7 @@ const page = (file, title, desc, active, body) => writeFileSync(join(ROOT, file)
 page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating Homes', 'GRIPCON premium tile adhesive by The Homez, Orai. 303 for interior wall tiles and G307 (Type 2 · C2T) for floor and wall tiles. 20 kg packs, ISO 9001:2015 certified company.', 'index.html', `
 <section class="hs" id="hs" aria-roledescription="carousel" aria-label="GRIPCON highlights">
   <div class="hs-track">
-    <div class="hs-slide s1 active"><div class="wrap"><div class="hero-copy">
-      <span class="eyebrow">Premium Tiles Adhesive · by The Homez</span>
-      <h1>Strong Bonds.<span class="lime">Lasting Homes.</span></h1>
-      <p class="hindi">हर ब्लॉक को दे मज़बूत जोड़</p>
-      <p class="lead">GRIPCON is a premium tile adhesive range engineered for a secure, even bond — from bathroom walls to living-room floors.</p>
-      <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Products ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
-    </div></div></div>
-    <a class="hs-slide s-img" href="products.html" style="--bg:url(../img/banner-duo.jpg)" aria-label="Explore GRIPCON products">
-      <img src="assets/img/banner-duo.jpg" alt="GRIPCON 303 and G307 premium tiles adhesive — हर ब्लॉक को दे मज़बूत जोड़" width="1600" height="900">
-      <div class="hs-cap"><h2>Two grades. Every tiling job.</h2><span class="btn btn-primary">Explore Products ${I.arrow}</span></div></a>
-    <a class="hs-slide s-img" href="applications.html" style="--bg:url(../img/banner-wide.jpg)" aria-label="How to apply GRIPCON">
-      <img src="assets/img/banner-wide.jpg" alt="The right adhesive for tile and stone installation — GRIPCON" width="1600" height="800">
-      <div class="hs-cap"><h2>The right adhesive for tile &amp; stone installation.</h2><span class="btn btn-primary">How to apply ${I.arrow}</span></div></a>
-    <div class="hs-slide s4"><div class="wrap s4-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">New · Type 2 · C2T</span>
-        <h2 class="h1like">GRIPCON <span class="lime">G307</span></h2>
-        <p class="hindi">फ़्लोर और वॉल, दोनों के लिए</p>
-        <p class="lead">Floor and wall tile adhesive with good coverage and frost resistance — the all-rounder for homes and commercial interiors.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="product-g307.html">View G307 ${I.arrow}</a><a class="btn btn-ghost" href="calculator.html">Coverage Calculator</a></div>
-      </div>
-      <div class="s4-bag"><img src="assets/img/g307.png" alt="GRIPCON G307 floor and wall tile adhesive, 20 kg bag"></div>
-    </div></div>
+    ${heroSlides(I)}
   </div>
   <button class="hs-arrow prev" aria-label="Previous slide">${I.arrow}</button><button class="hs-arrow next" aria-label="Next slide">${I.arrow}</button>
   <div class="hs-dots" role="tablist" aria-label="Choose slide"></div>
@@ -195,7 +174,7 @@ page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating 
   <div class="trust-i">${I.leaf}<div>20 kg Packs<small>Easy to use · Eco friendly</small></div></div>
 </div></div>
 
-<section class="section"><div class="wrap">
+<section class="section paper"><div class="wrap">
   <div class="head center"><span class="eyebrow rv">Why GRIPCON</span><h2 class="rv d1">Built to <span class="lime">grip.</span> Made to last.</h2><p class="lead rv d2">Every bag is formulated around the five things that decide whether tiles stay beautiful for years.</p></div>
   <div class="feat-row">
     ${[['link', 'Strong Bond', 'A firm grip that holds tiles securely to the surface.'], ['shield', 'High Adhesion', 'Reliable adhesion to prepared cement-based surfaces.'], ['snow', 'Frost Resistant', 'G307 is built to stay firm through cold conditions.'], ['trowel', 'Easy Application', 'Smooth, workable paste that spreads and combs easily.'], ['clock', 'Long Durability', 'A lasting finish that keeps tiles in place for years.']].map(([i, t, d], n) => `<div class="feat ${rv(n % 4 + 1)}">${I[i]}<h4>${t}</h4><p>${d}</p></div>`).join('')}
