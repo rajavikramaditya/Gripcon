@@ -46,7 +46,7 @@ export function extra(I) {
         <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Products ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
       </div>
       <div class="art">
-        <svg viewBox="0 0 700 520" role="img" aria-label="Illustration: a tower crane lifts a GRIPCON 303 bag above a building under construction">
+        <svg viewBox="0 0 700 520" role="img" aria-label="Illustration: a tower crane lifts GRIPCON 303 and G307 bags above a building under construction">
           <defs>
             <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3a0"/><stop offset=".35" stop-color="#ffc233" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
           </defs>
@@ -78,10 +78,13 @@ export function extra(I) {
           </g>
           <!-- swinging hook + bag -->
           <g class="swing" style="transform-origin:462px 90px">
-            <line x1="462" y1="90" x2="462" y2="196" stroke="#02140d" stroke-width="4"/>
-            <line x1="462" y1="196" x2="408" y2="236" stroke="#02140d" stroke-width="3"/><line x1="462" y1="196" x2="516" y2="236" stroke="#02140d" stroke-width="3"/>
+            <line x1="462" y1="90" x2="462" y2="190" stroke="#02140d" stroke-width="4"/>
+            <path d="M462 190 L392 226 M462 190 L532 226" stroke="#02140d" stroke-width="3" fill="none"/>
             <rect x="454" y="86" width="16" height="12" fill="#02140d"/>
-            <image href="assets/img/g303.png" x="372" y="226" width="180" height="264" preserveAspectRatio="xMidYMid meet"/>
+            <rect x="384" y="224" width="156" height="9" rx="3" fill="#f4ea16" stroke="#02140d" stroke-width="3"/>
+            <path d="M404 233 V248 M520 233 V248" stroke="#02140d" stroke-width="3"/>
+            <image href="assets/img/g303.png" x="344" y="246" width="120" height="179" preserveAspectRatio="xMidYMid meet"/>
+            <image href="assets/img/g307.png" x="466" y="246" width="116" height="183" preserveAspectRatio="xMidYMid meet"/>
           </g>
         </svg>
       </div>
