@@ -1,5 +1,6 @@
 // Static site generator for GRIPCON. Run: node tools/build.mjs  (writes HTML into repo root)
 import { writeFileSync } from 'node:fs';
+import { heroSlides } from './hero.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -167,22 +168,7 @@ page('index.html', 'GRIPCON — Premium Tile Adhesive | Building Trust Creating 
       <p class="lead">GRIPCON is a premium tile adhesive range engineered for a secure, even bond — from bathroom walls to living-room floors.</p>
       <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Products ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
     </div></div></div>
-    <a class="hs-slide s-img" href="products.html" style="--bg:url(../img/banner-duo.jpg)" aria-label="Explore GRIPCON products">
-      <img src="assets/img/banner-duo.jpg" alt="GRIPCON 303 and G307 premium tiles adhesive — हर ब्लॉक को दे मज़बूत जोड़" width="1600" height="900">
-      <div class="hs-cap"><h2>Two grades. Every tiling job.</h2><span class="btn btn-primary">Explore Products ${I.arrow}</span></div></a>
-    <a class="hs-slide s-img" href="applications.html" style="--bg:url(../img/banner-wide.jpg)" aria-label="How to apply GRIPCON">
-      <img src="assets/img/banner-wide.jpg" alt="The right adhesive for tile and stone installation — GRIPCON" width="1600" height="800">
-      <div class="hs-cap"><h2>The right adhesive for tile &amp; stone installation.</h2><span class="btn btn-primary">How to apply ${I.arrow}</span></div></a>
-    <div class="hs-slide s4"><div class="wrap s4-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">New · Type 2 · C2T</span>
-        <h2 class="h1like">GRIPCON <span class="lime">G307</span></h2>
-        <p class="hindi">फ़्लोर और वॉल, दोनों के लिए</p>
-        <p class="lead">Floor and wall tile adhesive with good coverage and frost resistance — the all-rounder for homes and commercial interiors.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="product-g307.html">View G307 ${I.arrow}</a><a class="btn btn-ghost" href="calculator.html">Coverage Calculator</a></div>
-      </div>
-      <div class="s4-bag"><img src="assets/img/g307.png" alt="GRIPCON G307 floor and wall tile adhesive, 20 kg bag"></div>
-    </div></div>
+    ${heroSlides(I)}
   </div>
   <button class="hs-arrow prev" aria-label="Previous slide">${I.arrow}</button><button class="hs-arrow next" aria-label="Next slide">${I.arrow}</button>
   <div class="hs-dots" role="tablist" aria-label="Choose slide"></div>
