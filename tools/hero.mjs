@@ -1,3 +1,4 @@
+import { extra } from './hero-extra.mjs';
 // Creative hero slides (slides 2-5). Slide 1 (poster) lives in build.mjs.
 export function heroSlides(I) {
   const tiles = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
@@ -66,56 +67,6 @@ export function heroSlides(I) {
       </div>
     </div></div>`;
 
-  const spot = `
-    <div class="hs-slide s-spot"><div class="spot-rays" aria-hidden="true"></div><div class="spot-frame" aria-hidden="true"></div><div class="wrap two">
-      <div class="hero-copy">
-        <span class="eyebrow">The GRIPCON range</span>
-        <h2 class="h1like">Two grades.<br><span class="lime">One promise.</span></h2>
-        <p class="hindi">भरोसे का जोड़, हर घर के लिए</p>
-        <p class="lead"><b>303</b> for interior wall tiles. <b>G307</b> for floor and wall tiles. Both in 20 kg packs, from an ISO 9001:2015 certified company.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="products.html">Explore Range ${I.arrow}</a><a class="btn btn-ghost" href="contact.html">Find a Dealer</a></div>
-      </div>
-      <div class="art podium">
-        <img class="pb a" src="assets/img/g303.png" alt="GRIPCON 303 tile adhesive bag">
-        <img class="pb b" src="assets/img/g307.png" alt="GRIPCON G307 tile adhesive bag">
-        <div class="pod" aria-hidden="true"><span></span><span></span></div>
-      </div>
-    </div></div>`;
-
-  const thin = `
-    <div class="hs-slide s-thin"><div class="wrap two">
-      <div class="hero-copy">
-        <span class="eyebrow">Smart fixing</span>
-        <h2 class="h1like">Thin bed.<br><span class="lime">Thick bond.</span></h2>
-        <p class="hindi">पतली परत, मज़बूत पकड़</p>
-        <p class="lead">A few millimetres of adhesive replace a heavy 20–40 mm mortar bed — lighter walls, cleaner sites, faster work.</p>
-        <div class="hero-cta"><a class="btn btn-primary" href="applications.html">How to apply ${I.arrow}</a><a class="btn btn-ghost" href="calculator.html">Calculate bags</a></div>
-      </div>
-      <div class="art">
-        <svg viewBox="0 0 600 420" role="img" aria-label="Cross-section: a thick sand-cement bed of 20 to 40 millimetres versus a thin GRIPCON adhesive bed of 3 to 6 millimetres">
-          <defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#2a3a33"/><path d="M0 0V14" stroke="#42584d" stroke-width="3"/></pattern></defs>
-          <!-- left: mortar -->
-          <g class="col-l">
-            <rect x="30" y="330" width="230" height="60" fill="url(#hatch)"/>
-            <rect class="bed bed-l" x="30" y="200" width="230" height="130" fill="#9a958a"/>
-            <g class="tile tile-l"><rect x="22" y="170" width="246" height="30" rx="4" fill="#f1f4ee" stroke="#02140d" stroke-width="3"/></g>
-            <path d="M285 200 V330" stroke="#ff6b57" stroke-width="3"/><path d="M277 200 h16 M277 330 h16" stroke="#ff6b57" stroke-width="3"/>
-            <text x="145" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Sand–cement</text>
-            <text x="145" y="152" text-anchor="middle" font-size="26" font-weight="800" fill="#ff8a78">20–40 mm</text>
-          </g>
-          <!-- right: GRIPCON -->
-          <g class="col-r">
-            <rect x="340" y="330" width="230" height="60" fill="url(#hatch)"/>
-            <rect class="bed bed-r" x="340" y="316" width="230" height="14" fill="#c6f000"/>
-            <g class="tile tile-r"><rect x="332" y="286" width="246" height="30" rx="4" fill="#f1f4ee" stroke="#02140d" stroke-width="3"/></g>
-            <path d="M595 316 V330" stroke="#c6f000" stroke-width="3"/><path d="M587 316 h16 M587 330 h16" stroke="#c6f000" stroke-width="3"/>
-            <text x="455" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">GRIPCON</text>
-            <text x="455" y="152" text-anchor="middle" font-size="26" font-weight="800" fill="#c6f000">3–6 mm</text>
-            <path class="tick" d="M520 270 l12 14 l24 -28" fill="none" stroke="#c6f000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      </div>
-    </div></div>`;
-
-  return myth + lay + spot + thin;
+  const { build, spot, thin } = extra(I);
+  return build + myth + lay + spot + thin;
 }
