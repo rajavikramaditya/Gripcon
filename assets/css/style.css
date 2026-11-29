@@ -575,3 +575,14 @@ details p{padding:0 0 22px;color:var(--ink-mut)}
   .s-spot .pb{bottom:7%}
   .spot-lights i{display:block;width:220px}
 }
+
+/* header / footer lockup: monogram + GRIPCON wordmark + tagline */
+.brand{display:flex;align-items:center}
+.lockup{display:flex;align-items:center;gap:12px}
+.lockup .mono{height:52px;width:auto;margin:0}
+.bstack{display:grid;gap:6px;width:236px}
+.brand .wm,.lockup .wm{height:auto;width:100%;margin:0}
+.brand .tl,.lockup .tl{height:auto;width:100%;margin:0}
+.hdr.solid .lockup .mono{height:44px}
+.flock{margin-bottom:18px}.flock .mono{height:64px}.flock .bstack{width:250px}
+@media(max-width:560px){.lockup{gap:8px}.lockup .mono{height:40px}.bstack{width:168px;gap:4px}.hdr.solid .lockup .mono{height:38px}}
