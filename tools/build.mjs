@@ -130,7 +130,7 @@ const footer = () => `
   </div>
   <div class="fbot"><span>© <span id="yr">2026</span> GRIPCON. All rights reserved.</span><span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-and-conditions.html">Terms &amp; Conditions</a></span></div>
   <p class="fnote">ISO 9001:2015 certified company · Specifications as per product pack &amp; technical data sheet.</p>
-  <p class="credit">Designed &amp; developed by <b>OrbitCore</b></p>
+  <p class="credit">Designed &amp; developed by <a href="https://www.orbitcore.in/" target="_blank" rel="noopener"><b>OrbitCore</b></a></p>
 </div></footer>
 <div class="fab"><a class="up" id="up" href="#" aria-label="Back to top">${I.up}</a><a class="call" id="callfab" href="contact.html" aria-label="Call us" style="display:none">${I.phone}</a><a href="contact.html" id="wa" aria-label="WhatsApp enquiry" target="_blank" rel="noopener">${I.whatsapp}</a></div>
 ${cfg}<script src="assets/js/main.js"></script>
